@@ -1,0 +1,84 @@
+{
+    "strategy_name": "Multi-Signal Mean-Reversion Hybrid v2",
+    "timeframe": "1h",
+    "backtest_days": 180,
+    "tickers": [
+        "INFY.NS",
+        "RELIANCE.NS",
+        "HDFCBANK.NS",
+        "MARUTI.NS",
+        "AXISBANK.NS",
+        "LT.NS",
+        "BAJFINANCE.NS",
+        "HINDUNILVR.NS",
+        "KOTAKBANK.NS",
+        "ASIANPAINT.NS",
+        "SUNPHARMA.NS",
+        "NESTLEIND.NS"
+    ],
+    "indicators": {
+        "ema_short": 20,
+        "ema_long": 50,
+        "rsi_length": 14,
+        "bb_length": 20,
+        "bb_std": 2.0,
+        "atr_length": 14,
+        "adx_length": 14,
+        "volume_sma_length": 20
+    },
+    "entry_signals": {
+        "rsi_reversal": {
+            "enabled": true,
+            "rsi_oversold": 30,
+            "rsi_overbought": 70,
+            "lookback_bars": 3,
+            "volume_multiplier": 0.7
+        },
+        "bb_bounce": {
+            "enabled": true,
+            "rsi_oversold": 50,
+            "rsi_overbought": 50,
+            "ema50_slope_bars": 5,
+            "ema50_slope_threshold": 0.025,
+            "volume_multiplier": 0.6,
+            "require_candle_confirmation": true
+        },
+        "vwap_ema_confluence": {
+            "enabled": true,
+            "volume_multiplier": 0.7,
+            "rsi_long_max": 35,
+            "rsi_short_min": 65
+        }
+    },
+    "exits": {
+        "atr_multiplier_sl": 3.0,
+        "atr_multiplier_tp": 0.4,
+        "trailing_activation_atr": 0.35,
+        "trailing_distance_atr": 0.25,
+        "min_stop_pct": 0.005,
+        "time_stop_hour": 15,
+        "time_stop_minute": 0
+    },
+    "risk_management": {
+        "risk_per_trade_pct": 0.01,
+        "max_position_pct": 0.20,
+        "max_concurrent_positions": 4,
+        "max_daily_loss_pct": 0.05,
+        "max_trades_per_day": 6,
+        "min_candles_between_entries": 1,
+        "brokerage_pct": 0.0003
+    },
+    "time_filter": {
+        "start_hour": 10,
+        "start_minute": 15,
+        "end_hour": 14,
+        "end_minute": 0
+    },
+    "initial_capital": 10000,
+    "walk_forward": {
+        "train_months": 3,
+        "test_months": 1,
+        "win_rate_tolerance": 0.20,
+        "trade_count_tolerance": 0.30
+    }
+}

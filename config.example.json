@@ -1,0 +1,27 @@
+{
+    "zerodha": {
+        "api_key": "YOUR_API_KEY",
+        "api_secret": "YOUR_API_SECRET"
+    },
+    "trading": {
+        "initial_capital": 10000,
+        "risk_per_trade_percent": 0.015,
+        "stop_loss_percent": 0.0075,
+        "take_profit_percent": 0.015,
+        "brokerage_fee_percent": 0.0003,
+        "symbols": [
+            "RELIANCE.NS",
+            "INFY.NS",
+            "HDFCBANK.NS",
+            "LT.NS",
+            "BAJFINANCE.NS"
+        ],
+        "interval": "15m",
+        "lookback_days": 59
+    },
+    "risk_management": {
+        "max_daily_loss": 1500,
+        "max_positions": 3,
+        "max_trades_per_day": 10
+    }
+}
